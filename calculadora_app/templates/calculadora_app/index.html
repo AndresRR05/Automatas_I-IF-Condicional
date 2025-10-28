@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Intérprete Calculadora</title>
+  <style>
+    body{font-family:Arial, sans-serif; background:#111; color:#eee; padding:2rem;}
+    textarea{width:100%; height:180px; background:#222; color:#fff; border:1px solid #333; padding:10px;}
+    pre{background:#0f0f0f; padding:10px; border-radius:6px; white-space:pre-wrap;}
+    .btn{padding:8px 14px; margin-top:8px;}
+    .error{color:#ff7b7b;}
+  </style>
+</head>
+<body>
+  <h1>Intérprete DSL - ANTLR + Django</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    <label for="codigo">Escribe tu código:</label><br>
+    <textarea name="codigo" id="codigo" placeholder="x = 5; y = 3; if (x > y) { z = x + y; }">{{ codigo }}</textarea><br>
+    <button class="btn" type="submit">Ejecutar</button>
+  </form>
+
+  {% if error %}
+    <h3 class="error">Error:</h3>
+    <pre class="error">{{ error }}</pre>
+  {% endif %}
+
+  {% if resultado %}
+    <h3>Variables resultantes:</h3>
+    <pre>{{ resultado }}</pre>
+  {% endif %}
+</body>
+</html>
